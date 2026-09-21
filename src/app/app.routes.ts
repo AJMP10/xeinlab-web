@@ -26,6 +26,12 @@ export const routes: Routes = [
         loadComponent: () => import('./features/about/about-page').then((m) => m.AboutPage),
         title: 'El laboratorio — XeinLab',
       },
+      {
+        path: 'feedback',
+        loadComponent: () =>
+          import('./features/feedback/feedback-page').then((m) => m.FeedbackPage),
+        title: 'Reportar error — XeinLab',
+      },
     ],
   },
   { path: '**', redirectTo: '' },

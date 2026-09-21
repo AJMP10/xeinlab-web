@@ -1,0 +1,87 @@
+<section class="page">
+  <p class="page__index">Feedback</p>
+  <h1 class="page__title">Reportar un error.</h1>
+  <div class="prose">
+    <p>
+      Si algo falla en Crisol o en una ROM generada, cuéntanoslo aquí: el juego y qué pasó.
+      Nos llega al laboratorio y lo usamos para priorizar arreglos.
+    </p>
+  </div>
+
+  @if (!configured) {
+    <p class="banner banner--warn" role="status">
+      El envío aún no está activo: falta pegar el ID de Formspree en
+      <code>src/app/core/config.ts</code>.
+    </p>
+  }
+
+  @if (status() === 'ok') {
+    <p class="banner banner--ok" role="status">Gracias. Tu reporte se ha enviado.</p>
+  }
+
+  @if (status() === 'error') {
+    <p class="banner banner--err" role="alert">{{ errorDetail() }}</p>
+  }
+
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label class="field">
+      <span class="field__label">Juego</span>
+      <select class="field__control" formControlName="game" required>
+        <option value="" disabled>Elige el juego</option>
+        @for (g of games; track g.value) {
+          <option [value]="g.value">{{ g.label }}</option>
+        }
+      </select>
+      @if (form.controls.game.touched && form.controls.game.invalid) {
+        <span class="field__hint">Elige un juego.</span>
+      }
+    </label>
+
+    <label class="field">
+      <span class="field__label">Qué ocurre</span>
+      <textarea
+        class="field__control field__control--area"
+        formControlName="message"
+        rows="6"
+        placeholder="Describe el error: menú Start, caramelo raro, combate…"
+        required
+      ></textarea>
+      @if (form.controls.message.touched && form.controls.message.invalid) {
+        <span class="field__hint">Escribe al menos unas líneas (mín. 10 caracteres).</span>
+      }
+    </label>
+
+    <label class="field">
+      <span class="field__label">App / versión <span class="field__opt">(opcional)</span></span>
+      <input
+        class="field__control"
+        type="text"
+        formControlName="version"
+        placeholder="p. ej. Crisol 0.1.1"
+        autocomplete="off"
+      />
+    </label>
+
+    <label class="field">
+      <span class="field__label">Tu email <span class="field__opt">(opcional)</span></span>
+      <input
+        class="field__control"
+        type="email"
+        formControlName="email"
+        placeholder="Si quieres que te respondamos"
+        autocomplete="email"
+      />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <span class="field__hint">Email no válido.</span>
+      }
+    </label>
+
+    <button
+      type="submit"
+      class="btn btn--primary"
+      [disabled]="status() === 'sending' || !configured"
+    >
+      {{ status() === 'sending' ? 'Enviando…' : 'Enviar reporte' }}
+    </button>
+  </form>
+</section>

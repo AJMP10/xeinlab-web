@@ -1,0 +1,142 @@
+:host {
+  display: block;
+}
+
+.page {
+  width: min(42rem, 100%);
+  margin-inline: auto;
+  padding: clamp(7rem, 14vh, 9rem) clamp(1.5rem, 5vw, 3.5rem) 5rem;
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.page__index {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.page__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 3.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.prose {
+  margin: 0.5rem 0 0;
+  display: grid;
+  gap: 1.25rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.prose p {
+  margin: 0;
+}
+
+.banner {
+  margin: 0;
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  border: 1px solid transparent;
+}
+
+.banner code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.banner--ok {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: color-mix(in srgb, var(--text) 88%, var(--accent));
+}
+
+.banner--err {
+  border-color: color-mix(in srgb, #e86d6d 45%, transparent);
+  background: color-mix(in srgb, #e86d6d 12%, var(--surface));
+  color: color-mix(in srgb, var(--text) 88%, #e86d6d);
+}
+
+.banner--warn {
+  border-color: color-mix(in srgb, #e8b86d 45%, transparent);
+  background: color-mix(in srgb, #e8b86d 12%, var(--surface));
+  color: color-mix(in srgb, var(--text) 88%, #e8b86d);
+}
+
+.form {
+  width: 100%;
+  margin-top: 0.5rem;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field__label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.field__opt {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.field__control {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.field__control:focus {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.field__control--area {
+  min-height: 9rem;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+select.field__control {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 1.15rem) 1.2rem,
+    calc(100% - 0.85rem) 1.2rem;
+  background-size:
+    0.35rem 0.35rem,
+    0.35rem 0.35rem;
+  background-repeat: no-repeat;
+  padding-right: 2.25rem;
+}
+
+.field__hint {
+  font-size: 0.8rem;
+  color: color-mix(in srgb, #e86d6d 80%, var(--text));
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  transform: none;
+  cursor: not-allowed;
+}

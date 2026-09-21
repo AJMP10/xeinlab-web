@@ -1,6 +1,6 @@
 # XeinLab (web)
 
-Sitio público del laboratorio **XeinLab**: portada, catálogo de aplicaciones y fichas de producto.
+Sitio público del laboratorio **XeinLab**: portada, catálogo de aplicaciones, fichas de producto y feedback.
 
 Stack: **Angular 22** + TypeScript + SCSS.
 
@@ -8,11 +8,20 @@ Stack: **Angular 22** + TypeScript + SCSS.
 
 ```
 src/app/
-  core/          modelos compartidos
+  core/          modelos y config (Formspree)
   data/          catálogo de productos (sin backend aún)
   layout/        shell, nav overlay, footer
-  features/      home, apps, product, about
+  features/      home, apps, product, about, feedback
 ```
+
+## Feedback (`/feedback`)
+
+Formulario de reportes (juego + descripción) vía **Formspree** — sin backend propio.
+
+1. Crea una cuenta en [formspree.io](https://formspree.io) → New Form.
+2. Copia el ID del formulario (aparece en la URL `https://formspree.io/f/XXXX`).
+3. En `src/app/core/config.ts`, sustituye `YOUR_FORM_ID` por ese ID.
+4. Despliega de nuevo. Los envíos llegan al email de la cuenta Formspree.
 
 Producto actual en catálogo: **Crisol** (app de escritorio de mods / Randomlocke).
 
