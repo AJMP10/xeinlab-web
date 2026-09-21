@@ -6,6 +6,37 @@
     <p class="page__tag">{{ p.tagline }}</p>
     <p class="page__summary">{{ p.summary }}</p>
 
+    @if (p.version) {
+      <p class="page__version">Versión {{ p.version }}</p>
+    }
+
+    <section id="downloads" class="downloads" aria-labelledby="downloads-title">
+      <h2 id="downloads-title" class="section-title">Descargar</h2>
+      <ul class="downloads__list">
+        @for (platform of p.platforms; track platform.id) {
+          <li class="downloads__item">
+            <div class="downloads__meta">
+              <p class="downloads__label">{{ platform.label }}</p>
+              @if (platform.hint) {
+                <p class="downloads__hint">{{ platform.hint }}</p>
+              }
+            </div>
+            @if (platform.downloadUrl) {
+              <a class="btn btn--primary" [href]="platform.downloadUrl" download>
+                Descargar
+              </a>
+            } @else {
+              <span class="downloads__soon">Pronto</span>
+            }
+          </li>
+        }
+      </ul>
+      <p class="note">
+        Windows puede avisar de app desconocida (aún sin firma digital): Más información → Ejecutar de todos modos.
+        En Mac: clic derecho → Abrir la primera vez.
+      </p>
+    </section>
+
     <div class="grid">
       <div>
         <h2 class="section-title">Qué incluye</h2>
@@ -14,18 +45,6 @@
             <li>{{ item }}</li>
           }
         </ul>
-      </div>
-      <div>
-        <h2 class="section-title">Plataformas</h2>
-        <ul class="platforms">
-          @for (platform of p.platforms; track platform.id) {
-            <li>{{ platform.label }}</li>
-          }
-        </ul>
-        <p class="note">
-          Los instaladores se reparte desde el laboratorio (escritorio). Esta ficha es la puerta de entrada
-          pública; los enlaces de descarga se conectarán cuando la web esté en producción.
-        </p>
       </div>
     </div>
   </section>

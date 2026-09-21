@@ -1,54 +1,62 @@
 <section class="hero">
   <div class="hero__atmosphere" aria-hidden="true"></div>
-  <div class="hero__content">
-    <p class="hero__kicker">Laboratorio</p>
-    <h1 class="hero__brand">XeinLab</h1>
-    <p class="hero__lead">
-      Herramientas propias para jugar, modificar y experimentar con Pokémon — empezando por tu ROM local.
-    </p>
-    <div class="hero__actions">
-      <a class="btn btn--primary" routerLink="/apps/forge">Ver Forge</a>
-      <a class="btn btn--ghost" routerLink="/about">El laboratorio</a>
+  <div class="hero__inner">
+    <div class="hero__content">
+      <p class="hero__kicker">Laboratorio</p>
+      <h1 class="hero__brand">XeinLab</h1>
+      <p class="hero__lead">
+        Un taller propio para la escena Pokémon: apps hechas a medida para jugar distinto, crear runs y abrir nuevas formas de experimentar.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" routerLink="/apps/crisol" fragment="downloads">Descargar Crisol</a>
+        <a class="btn btn--ghost" routerLink="/about">El laboratorio</a>
+      </div>
     </div>
+    <p class="hero__scroll">Scroll · entrar al laboratorio</p>
   </div>
-  <p class="hero__scroll">Scroll · entrar al sistema</p>
 </section>
 
 <section class="block">
-  <p class="block__index">01 — Ver</p>
-  <h2 class="block__title">Un laboratorio, varias herramientas.</h2>
-  <p class="block__text">
-    XeinLab es la marca del taller: cada app resuelve un trabajo concreto. Forge es la primera —
-    editar y randomizar partidas sobre ROMs que ya tienes.
-  </p>
+  <div class="block__inner">
+    <p class="block__index">01 — Ver</p>
+    <h2 class="block__title">XeinLab es el laboratorio.</h2>
+    <p class="block__text">
+      No es una sola app: es la casa de varias herramientas. Cada una tiene un oficio concreto;
+      juntas forman el mismo proyecto — diseñar, pulir y publicar utilidades para jugadores y makers.
+    </p>
+  </div>
 </section>
 
 <section class="block block--split">
-  <div>
-    <p class="block__index">02 — Actuar</p>
-    <h2 class="block__title">Forge: mods en el escritorio.</h2>
-    <p class="block__text">
-      {{ featured.summary }}
-    </p>
-    <a class="text-link" [routerLink]="['/apps', featured.slug]">Abrir ficha de {{ featured.name }} →</a>
+  <div class="block__inner block__inner--split">
+    <div class="block__copy">
+      <p class="block__index">02 — Actuar</p>
+      <h2 class="block__title">Crisol abre el camino.</h2>
+      <p class="block__text">
+        {{ featured.summary }}
+      </p>
+      <a class="text-link" [routerLink]="['/apps', featured.slug]">Abrir ficha de {{ featured.name }} →</a>
+    </div>
+    <aside class="panel" aria-label="Resumen de Crisol">
+      <p class="panel__status">Disponible</p>
+      <p class="panel__name">{{ featured.name }}</p>
+      <ul class="panel__list">
+        @for (item of featured.highlights; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </aside>
   </div>
-  <aside class="panel" aria-label="Resumen de Forge">
-    <p class="panel__status">Disponible</p>
-    <p class="panel__name">{{ featured.name }}</p>
-    <ul class="panel__list">
-      @for (item of featured.highlights; track item) {
-        <li>{{ item }}</li>
-      }
-    </ul>
-  </aside>
 </section>
 
 <section class="block">
-  <p class="block__index">03 — Probar</p>
-  <h2 class="block__title">Local primero. Sin cuentas.</h2>
-  <p class="block__text">
-    Las herramientas corren en tu máquina. No subimos ROMs ni pedimos registro: tú controlas los archivos
-    y las descargas.
-  </p>
-  <a class="btn btn--primary" routerLink="/apps">Ver aplicaciones</a>
+  <div class="block__inner block__inner--center">
+    <p class="block__index">03 — Seguir</p>
+    <h2 class="block__title">El catálogo va a crecer.</h2>
+    <p class="block__text">
+      Crisol es la primera pieza. XeinLab seguirá sumando herramientas — mismas ideas, mismo cuidado —
+      para quien quiera ir más allá de la partida tal cual viene.
+    </p>
+    <a class="btn btn--primary" routerLink="/apps">Ver aplicaciones</a>
+  </div>
 </section>

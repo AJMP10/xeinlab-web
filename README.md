@@ -14,16 +14,19 @@ src/app/
   features/      home, apps, product, about
 ```
 
-Producto actual en catálogo: **Forge** (antes la app de escritorio “XeinLab”).
+Producto actual en catálogo: **Crisol** (app de escritorio de mods / Randomlocke).
 
-## Desarrollo
+## Descargas (Crisol)
+
+Sin backend por ahora: los instaladores viven en `public/downloads/crisol/` y se sirven como estáticos.
+
+Cuando el volumen crezca, el siguiente paso natural es **GitHub Releases** (o un CDN) y dejar en `products.ts` solo las URLs.
 
 ```powershell
-npm install
 npm start
 ```
 
-Abre `http://localhost:4200/`.
+Prueba las descargas en `http://localhost:4200/apps/crisol#downloads`.
 
 ## Build
 

@@ -1,23 +1,46 @@
 import { Product } from '../core/models/product';
 
+const CRISOL_DOWNLOADS = '/downloads/crisol';
+
 export const PRODUCTS: Product[] = [
   {
-    slug: 'forge',
-    name: 'Forge',
-    tagline: 'Modifica ROMs Pokémon en tu escritorio.',
+    slug: 'crisol',
+    name: 'Crisol',
+    tagline: 'Tu banco de trabajo para mods Pokémon.',
     summary:
-      'Laboratorio de escritorio para crear copias modificadas a partir de ROMs que ya tienes. Hoy: Pokémon Esmeralda (España) — Randomlocke, entrenadores, movimientos y más.',
+      'La primera herramienta de XeinLab: un editor de escritorio para transformar ROMs que ya tienes. Hoy con Pokémon Esmeralda (España) — Randomlocke, entrenadores, movimientos y más capas de partida.',
     status: 'available',
+    version: '0.1.0',
     platforms: [
-      { id: 'win-x64', label: 'Windows 64 bits' },
-      { id: 'win-x86', label: 'Windows 32 bits' },
-      { id: 'mac-arm', label: 'macOS Apple Silicon' },
-      { id: 'mac-intel', label: 'macOS Intel' },
+      {
+        id: 'win-x64',
+        label: 'Windows 64 bits',
+        hint: 'Instalador NSIS',
+        downloadUrl: `${CRISOL_DOWNLOADS}/Crisol_0.1.0_x64-setup.exe`,
+      },
+      {
+        id: 'win-x86',
+        label: 'Windows 32 bits',
+        hint: 'Instalador NSIS',
+        downloadUrl: `${CRISOL_DOWNLOADS}/Crisol_0.1.0_x86-setup.exe`,
+      },
+      {
+        id: 'mac-arm',
+        label: 'macOS Apple Silicon',
+        hint: 'M1 / M2 / M3 · DMG',
+        downloadUrl: `${CRISOL_DOWNLOADS}/Crisol_0.1.0_aarch64.dmg`,
+      },
+      {
+        id: 'mac-intel',
+        label: 'macOS Intel',
+        hint: 'DMG',
+        downloadUrl: `${CRISOL_DOWNLOADS}/Crisol_0.1.0_x64.dmg`,
+      },
     ],
     highlights: [
-      'Perfiles y exportación local — tu ROM no sale de tu máquina',
-      'Herramientas de Randomlocke y ajustes de partida',
-      'Instaladores para Windows y Mac',
+      'Pensado para runs y experimentos, no solo para un parche suelto',
+      'Randomlocke y ajustes profundos de la partida',
+      'Disponible en Windows y Mac',
     ],
   },
 ];
