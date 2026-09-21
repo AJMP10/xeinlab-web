@@ -1,0 +1,22 @@
+<section class="page">
+  <p class="page__index">Aplicaciones</p>
+  <h1 class="page__title">Herramientas del laboratorio.</h1>
+  <p class="page__lead">
+    Catálogo vivo: hoy Forge; más adelante, nuevas piezas bajo XeinLab.
+  </p>
+
+  <ul class="catalog">
+    @for (product of products; track product.slug) {
+      <li>
+        <a class="catalog__item" [routerLink]="['/apps', product.slug]">
+          <div>
+            <p class="catalog__status">{{ product.status === 'available' ? 'Disponible' : 'Pronto' }}</p>
+            <h2 class="catalog__name">{{ product.name }}</h2>
+            <p class="catalog__tag">{{ product.tagline }}</p>
+          </div>
+          <span class="catalog__arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    }
+  </ul>
+</section>

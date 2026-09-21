@@ -1,0 +1,62 @@
+<header class="nav">
+  <a class="nav__brand" routerLink="/" (click)="close()">
+    <span class="nav__mark">Xein</span><span class="nav__mark nav__mark--soft">Lab</span>
+  </a>
+
+  <button
+    type="button"
+    class="nav__toggle"
+    [class.nav__toggle--open]="open()"
+    [attr.aria-expanded]="open()"
+    aria-controls="site-menu"
+    aria-label="Abrir menú"
+    (click)="toggle()"
+  >
+    <span class="nav__toggle-line"></span>
+    <span class="nav__toggle-line"></span>
+  </button>
+</header>
+
+<div
+  id="site-menu"
+  class="menu"
+  [class.menu--open]="open()"
+  [attr.aria-hidden]="!open()"
+>
+  <div class="menu__backdrop" (click)="close()"></div>
+  <nav class="menu__panel" aria-label="Principal">
+    <p class="menu__eyebrow">Navegar</p>
+    <ul class="menu__list">
+      <li>
+        <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="close()">
+          <span class="menu__index">01</span>
+          <span class="menu__label">Portada</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/apps" routerLinkActive="is-active" (click)="close()">
+          <span class="menu__index">02</span>
+          <span class="menu__label">Aplicaciones</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/about" routerLinkActive="is-active" (click)="close()">
+          <span class="menu__index">03</span>
+          <span class="menu__label">El laboratorio</span>
+        </a>
+      </li>
+    </ul>
+
+    <p class="menu__eyebrow menu__eyebrow--gap">Apps</p>
+    <ul class="menu__list menu__list--apps">
+      @for (product of products; track product.slug) {
+        <li>
+          <a [routerLink]="['/apps', product.slug]" routerLinkActive="is-active" (click)="close()">
+            <span class="menu__label">{{ product.name }}</span>
+            <span class="menu__hint">{{ product.tagline }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+</div>

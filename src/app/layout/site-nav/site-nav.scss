@@ -1,0 +1,171 @@
+:host {
+  display: contents;
+}
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem clamp(1.25rem, 4vw, 2.5rem);
+  pointer-events: none;
+}
+
+.nav__brand,
+.nav__toggle {
+  pointer-events: auto;
+}
+
+.nav__brand {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  color: var(--text);
+  mix-blend-mode: difference;
+}
+
+.nav__mark--soft {
+  font-weight: 500;
+  opacity: 0.72;
+}
+
+.nav__toggle {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  backdrop-filter: blur(12px);
+  display: grid;
+  place-content: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.nav__toggle:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.nav__toggle-line {
+  display: block;
+  width: 1rem;
+  height: 1.5px;
+  background: var(--text);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.nav__toggle--open .nav__toggle-line:first-child {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+.nav__toggle--open .nav__toggle-line:last-child {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.menu--open {
+  pointer-events: auto;
+}
+
+.menu__backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.menu--open .menu__backdrop {
+  opacity: 1;
+}
+
+.menu__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(28rem, 100%);
+  padding: 6.5rem clamp(1.5rem, 5vw, 2.75rem) 2.5rem;
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--accent) 8%, var(--surface)) 0%, var(--surface) 42%, var(--bg) 100%);
+  border-left: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: auto;
+}
+
+.menu--open .menu__panel {
+  transform: translateX(0);
+}
+
+.menu__eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.menu__eyebrow--gap {
+  margin-top: 2.5rem;
+}
+
+.menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.menu__list a {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.85rem 0;
+  text-decoration: none;
+  color: var(--text);
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
+  transition: color 0.2s ease;
+}
+
+.menu__list a:hover,
+.menu__list a.is-active {
+  color: var(--accent);
+}
+
+.menu__index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.menu__label {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.menu__list--apps a {
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+}
+
+.menu__hint {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.4;
+}

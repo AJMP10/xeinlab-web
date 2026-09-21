@@ -1,0 +1,38 @@
+@if (product(); as p) {
+  <section class="page">
+    <a class="back" routerLink="/apps">← Aplicaciones</a>
+    <p class="page__status">{{ p.status === 'available' ? 'Disponible' : 'Pronto' }}</p>
+    <h1 class="page__title">{{ p.name }}</h1>
+    <p class="page__tag">{{ p.tagline }}</p>
+    <p class="page__summary">{{ p.summary }}</p>
+
+    <div class="grid">
+      <div>
+        <h2 class="section-title">Qué incluye</h2>
+        <ul class="bullets">
+          @for (item of p.highlights; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+      <div>
+        <h2 class="section-title">Plataformas</h2>
+        <ul class="platforms">
+          @for (platform of p.platforms; track platform.id) {
+            <li>{{ platform.label }}</li>
+          }
+        </ul>
+        <p class="note">
+          Los instaladores se reparte desde el laboratorio (escritorio). Esta ficha es la puerta de entrada
+          pública; los enlaces de descarga se conectarán cuando la web esté en producción.
+        </p>
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="page">
+    <h1 class="page__title">App no encontrada</h1>
+    <p class="page__summary">Esa herramienta aún no está en el catálogo.</p>
+    <a class="btn btn--primary" routerLink="/apps">Ver aplicaciones</a>
+  </section>
+}

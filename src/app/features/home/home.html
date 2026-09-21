@@ -1,0 +1,54 @@
+<section class="hero">
+  <div class="hero__atmosphere" aria-hidden="true"></div>
+  <div class="hero__content">
+    <p class="hero__kicker">Laboratorio</p>
+    <h1 class="hero__brand">XeinLab</h1>
+    <p class="hero__lead">
+      Herramientas propias para jugar, modificar y experimentar con Pokémon — empezando por tu ROM local.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" routerLink="/apps/forge">Ver Forge</a>
+      <a class="btn btn--ghost" routerLink="/about">El laboratorio</a>
+    </div>
+  </div>
+  <p class="hero__scroll">Scroll · entrar al sistema</p>
+</section>
+
+<section class="block">
+  <p class="block__index">01 — Ver</p>
+  <h2 class="block__title">Un laboratorio, varias herramientas.</h2>
+  <p class="block__text">
+    XeinLab es la marca del taller: cada app resuelve un trabajo concreto. Forge es la primera —
+    editar y randomizar partidas sobre ROMs que ya tienes.
+  </p>
+</section>
+
+<section class="block block--split">
+  <div>
+    <p class="block__index">02 — Actuar</p>
+    <h2 class="block__title">Forge: mods en el escritorio.</h2>
+    <p class="block__text">
+      {{ featured.summary }}
+    </p>
+    <a class="text-link" [routerLink]="['/apps', featured.slug]">Abrir ficha de {{ featured.name }} →</a>
+  </div>
+  <aside class="panel" aria-label="Resumen de Forge">
+    <p class="panel__status">Disponible</p>
+    <p class="panel__name">{{ featured.name }}</p>
+    <ul class="panel__list">
+      @for (item of featured.highlights; track item) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+  </aside>
+</section>
+
+<section class="block">
+  <p class="block__index">03 — Probar</p>
+  <h2 class="block__title">Local primero. Sin cuentas.</h2>
+  <p class="block__text">
+    Las herramientas corren en tu máquina. No subimos ROMs ni pedimos registro: tú controlas los archivos
+    y las descargas.
+  </p>
+  <a class="btn btn--primary" routerLink="/apps">Ver aplicaciones</a>
+</section>
