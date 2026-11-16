@@ -1,13 +1,19 @@
 @if (product(); as p) {
   <section class="page">
     <a class="back" routerLink="/apps">← Aplicaciones</a>
-    <p class="page__status">{{ p.status === 'available' ? 'Disponible' : 'Pronto' }}</p>
+    <p class="page__status">{{ statusLabel(p.status) }}</p>
     <h1 class="page__title">{{ p.name }}</h1>
     <p class="page__tag">{{ p.tagline }}</p>
     <p class="page__summary">{{ p.summary }}</p>
 
     @if (p.version) {
       <p class="page__version">Versión {{ p.version }}</p>
+    }
+
+    @if (p.notice) {
+      <aside class="notice-banner" role="note">
+        {{ p.notice }}
+      </aside>
     }
 
     <section id="downloads" class="downloads" aria-labelledby="downloads-title">

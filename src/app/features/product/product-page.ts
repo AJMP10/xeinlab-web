@@ -2,7 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
-import { getProduct } from '../../data/products';
+import { getProduct, statusLabel } from '../../data/products';
 
 @Component({
   selector: 'app-product-page',
@@ -17,4 +17,5 @@ export class ProductPage {
   });
 
   readonly product = computed(() => getProduct(this.slug()));
+  readonly statusLabel = statusLabel;
 }

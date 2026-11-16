@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PRODUCTS } from '../../data/products';
+import { PRODUCTS, statusLabel } from '../../data/products';
 
 @Component({
   selector: 'app-home',
@@ -11,4 +11,5 @@ import { PRODUCTS } from '../../data/products';
 export class Home {
   readonly products = PRODUCTS;
   readonly featured = PRODUCTS[0];
+  readonly statusLabel = statusLabel;
 }

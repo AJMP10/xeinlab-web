@@ -1,4 +1,4 @@
-export type ProductStatus = 'available' | 'soon';
+export type ProductStatus = 'beta' | 'available' | 'soon';
 
 export interface ProductPlatform {
   id: string;
@@ -16,6 +16,8 @@ export interface Product {
   summary: string;
   status: ProductStatus;
   version?: string;
+  /** Short scope / beta notice shown on the product page. */
+  notice?: string;
   platforms: ProductPlatform[];
   highlights: string[];
 }

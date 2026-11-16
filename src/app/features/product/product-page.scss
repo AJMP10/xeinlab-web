@@ -58,6 +58,16 @@
   color: var(--muted);
 }
 
+.notice-banner {
+  margin-top: 0.75rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid color-mix(in srgb, #e8b86d 45%, transparent);
+  background: color-mix(in srgb, #e8b86d 12%, var(--surface));
+  color: color-mix(in srgb, var(--text) 88%, #e8b86d);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
 .downloads {
   margin-top: 1.75rem;
   padding: clamp(1.35rem, 3vw, 1.75rem);

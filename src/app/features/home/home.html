@@ -38,8 +38,11 @@
       <a class="text-link" [routerLink]="['/apps', featured.slug]">Abrir ficha de {{ featured.name }} →</a>
     </div>
     <aside class="panel" aria-label="Resumen de Crisol">
-      <p class="panel__status">Disponible</p>
+      <p class="panel__status">{{ statusLabel(featured.status) }}</p>
       <p class="panel__name">{{ featured.name }}</p>
+      @if (featured.notice) {
+        <p class="panel__notice">{{ featured.notice }}</p>
+      }
       <ul class="panel__list">
         @for (item of featured.highlights; track item) {
           <li>{{ item }}</li>

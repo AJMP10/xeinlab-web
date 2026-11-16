@@ -10,7 +10,7 @@
       <li>
         <a class="catalog__item" [routerLink]="['/apps', product.slug]">
           <div>
-            <p class="catalog__status">{{ product.status === 'available' ? 'Disponible' : 'Pronto' }}</p>
+            <p class="catalog__status">{{ statusLabel(product.status) }}</p>
             <h2 class="catalog__name">{{ product.name }}</h2>
             <p class="catalog__tag">{{ product.tagline }}</p>
           </div>
