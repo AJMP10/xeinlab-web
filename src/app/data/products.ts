@@ -10,7 +10,7 @@ export const PRODUCTS: Product[] = [
     summary:
       'Editor de escritorio para transformar ROMs que ya tienes. Randomlocke, filtros y scripts sobre GB, GBC, GBA, DS y 3DS (Ultrasol / Ultraluna), siempre en versión española.',
     status: 'beta',
-    version: '0.1.2',
+    version: '0.1.3',
     notice:
       'Beta: de momento solo ROMs en versión española. En 3DS: Ultrasol y Ultraluna con filtros UPR y scripts de Randomlocke (tiendas, iniciales, megas, intercambios, café→Recuerda, Portalentillas, etc.).',
     platforms: [
@@ -18,13 +18,13 @@ export const PRODUCTS: Product[] = [
         id: 'win-x64',
         label: 'Windows 64 bits',
         hint: 'Instalador NSIS',
-        downloadUrl: `${CRISOL_DOWNLOADS}/Crisol_0.1.2_x64-setup.exe`,
+        downloadUrl: `${CRISOL_DOWNLOADS}/Crisol_0.1.3_x64-setup.exe`,
       },
       {
         id: 'win-x86',
         label: 'Windows 32 bits',
         hint: 'Instalador NSIS',
-        downloadUrl: `${CRISOL_DOWNLOADS}/Crisol_0.1.2_x86-setup.exe`,
+        downloadUrl: `${CRISOL_DOWNLOADS}/Crisol_0.1.3_x86-setup.exe`,
       },
       {
         id: 'mac-arm',
