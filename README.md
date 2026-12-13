@@ -50,3 +50,12 @@ Salida en `dist/`.
 Repositorio: https://github.com/AJMP10/xeinlab-web
 
 Sin backend ni base de datos en v1: el contenido vive en `src/app/data/`.
+
+## Actualizaciones de Crisol
+
+El manifiesto `public/downloads/crisol/latest.json` indica la versión publicada.
+Crisol lo consulta al arrancar y, si hay una más nueva, muestra un aviso con el enlace
+al instalador (NSIS/DMG actualiza encima; no hace falta desinstalar).
+
+Al publicar una versión nueva: sube los instaladores, actualiza `products.ts` **y**
+`latest.json` (campo `version` y URLs).
