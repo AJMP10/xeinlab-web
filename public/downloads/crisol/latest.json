@@ -1,14 +1,14 @@
 {
-  "version": "0.1.4",
-  "notes": "Randomlocke USUM completo: SET, shiny, sin objetos en combate, tope por capitanes/kahunas, regalos NPC y Restaurar todos en la Liga.",
-  "pubDate": "2026-12-13",
+  "version": "0.1.6",
+  "notes": "Destripes completos en Ultraluna/Sol-Luna (stats, habilidades, learnsets, evoluciones, MT y entrenadores). Ya no se exporta el resumen de filtros.",
+  "pubDate": "2026-12-15",
   "pageUrl": "https://github.com/AJMP10/xeinlab-web/tree/main/public/downloads/crisol",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://raw.githubusercontent.com/AJMP10/xeinlab-web/main/public/downloads/crisol/Crisol_0.1.4_x64-setup.exe"
+      "url": "https://raw.githubusercontent.com/AJMP10/xeinlab-web/main/public/downloads/crisol/Crisol_0.1.6_x64-setup.exe"
     },
     "windows-i686": {
-      "url": "https://raw.githubusercontent.com/AJMP10/xeinlab-web/main/public/downloads/crisol/Crisol_0.1.4_x86-setup.exe"
+      "url": "https://raw.githubusercontent.com/AJMP10/xeinlab-web/main/public/downloads/crisol/Crisol_0.1.6_x86-setup.exe"
     },
     "darwin-aarch64": {
       "url": "https://raw.githubusercontent.com/AJMP10/xeinlab-web/main/public/downloads/crisol/Crisol_0.1.0_aarch64.dmg"
